@@ -1,5 +1,5 @@
 { config, pkgs, ... }:
-
+ 
 {
   imports =
     [ 
@@ -19,7 +19,7 @@
   # User
   users.users.adam = {
    isNormalUser = true;
-   description = "Alice";
+   description = "adam";
    extraGroups = [ "networkmanager" "wheel" ];
  };
   # Firefox
@@ -30,11 +30,24 @@
    wget
    git
    kitty
+   fuzzel
    
   ];
   # Version
   system.stateVersion = "26.05";
+  # Flake 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  # Hyprland
+  # Windows Manager
   programs.hyprland.enable = true;
+  # Unfree
+  nixpkgs.config.allowUnfree = true;
+  # Nvidia
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+   open = false;
+   modesetting.enable = true;
+   package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
+
 }
