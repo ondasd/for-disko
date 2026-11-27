@@ -2,12 +2,16 @@
   description = "NixOS configuration";
 
   inputs = {
+    # Pkgs
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     stable.url = "github:nixos/nixpkgs/nixos-26.05";
-     disko.url =  "github:nix-community/disko";
-     disko.inputs.nixpkgs.follows = "nixpkgs";
+    # Disko
+    disko.url =  "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
+    # Home-Manger
+    home-manager.url = "github:nix-community/home-manager";
 };
-  outputs = { self, nixpkgs, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager ... }@inputs:
     let
       nixpkgs = inputs.unstable;
       system = "x86_64-linux";
@@ -20,12 +24,19 @@
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
-          ./configuration.nix
-  inputs.disko.nixosModules.disko
+         ./configuration.nix
+         inputs.disko.nixosModules.disko
+         home-manager.nixosModules.home-manager
+         {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit inputs; };
+          home-manager.users.jdoe = ./home.nix;
+         }
         ];
 specialArgs = {
-    inherit inputs;
+  inherit inputs;
+      };
   };
-};
 };
 }
