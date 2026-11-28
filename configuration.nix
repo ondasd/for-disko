@@ -43,12 +43,12 @@
   # Unfree
   nixpkgs.config.allowUnfree = true;
   # Nvidia
-  hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia = {
-   open = false;
-   modesetting.enable = true;
-   package = config.boot.kernelPackages.nvidiaPackages.stable;
-  };
+  #hardware.graphics.enable = true;
+  #services.xserver.videoDrivers = [ "nvidia" ];
+  #hardware.nvidia = {
+   #open = false;
+   #modesetting.enable = true;
+   #package = config.boot.kernelPackages.nvidiaPackages.stable;
+  #};
 
 }
