@@ -5,7 +5,7 @@
     [ 
       ./hardware-configuration.nix
       "${builtins.fetchTarball "https://github.com/nix-community/disko/archive/master.tar.gz"}/module.nix"
-      ./Disko.nix 
+      ./disko.nix 
     ];
   # Kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
